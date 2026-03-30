@@ -1,0 +1,130 @@
+{
+  "id": "case-001",
+  "source_format": "pdf",
+  "source_meta": {
+    "filename": "company_policy.pdf",
+    "page": 5
+  },
+  "chunks": [
+    {"chunk_id": "c1", "text": "All employees must request PTO at least 2 weeks before the date.", "doc_section": "leave_policy"},
+    {"chunk_id": "c2", "text": "Managers should approve time off within 48 hours of request.", "doc_section": "approval_process"}
+  ],
+  "queries": [
+    {
+      "query_text": "How many days in advance should I apply for vacation?",
+      "answer_text": "At least 2 weeks before the date.",
+      "positive_chunk_ids": ["c1"],
+      "hard_negative_chunk_ids": ["hn-01", "hn-02"]
+    }
+  ]
+}
+{
+  "id": "case-002",
+  "source_format": "docx",
+  "source_meta": {
+    "filename": "software_release_notes.docx",
+    "version": "2.1"
+  },
+  "chunks": [
+    {"chunk_id": "c1", "text": "Release 2.1 includes security patch for OAuth token renewal.", "doc_section": "security"},
+    {"chunk_id": "c2", "text": "Known issue: file export may fail for >1GB CSVs.", "doc_section": "known_issues"}
+  ],
+  "queries": [
+    {
+      "query_text": "What was fixed in OAuth token behavior in 2.1?",
+      "answer_text": "Security patch for OAuth token renewal.",
+      "positive_chunk_ids": ["c1"],
+      "hard_negative_chunk_ids": ["hn-03"]
+    }
+  ]
+}
+{
+  "id": "case-003",
+  "source_format": "markdown",
+  "source_meta": {
+    "filename": "product_roadmap.md"
+  },
+  "chunks": [
+    {"chunk_id": "c1", "text": "Q2 focus: add API audit log, GDPR compliance, mobile push notifications.", "doc_section": "q2_goals"},
+    {"chunk_id": "c2", "text": "Q3 has early access for AI-based content suggestions.", "doc_section": "q3_goals"}
+  ],
+  "queries": [
+    {
+      "query_text": "Which quarter includes GDPR compliance work?",
+      "answer_text": "Q2 includes GDPR compliance.",
+      "positive_chunk_ids": ["c1"],
+      "hard_negative_chunk_ids": ["hn-04"]
+    }
+  ]
+}
+{
+  "id": "case-004",
+  "source_format": "html",
+  "source_meta": {
+    "filename": "user_faq.html"
+  },
+  "chunks": [
+    {"chunk_id": "c1", "text": "How do I reset my password? Go to Settings > Account > Reset Password.", "doc_section": "reset_password"},
+    {"chunk_id": "c2", "text": "How to contact support: email support@example.com or open ticket.", "doc_section": "support"}
+  ],
+  "queries": [
+    {
+      "query_text": "Where is the password reset option?",
+      "answer_text": "Settings > Account > Reset Password.",
+      "positive_chunk_ids": ["c1"],
+      "hard_negative_chunk_ids": ["hn-05"]
+    }
+  ]
+}
+{
+  "id": "case-005",
+  "source_format": "txt",
+  "source_meta": {
+    "filename": "meeting_notes.txt",
+    "date": "2026-03-12"
+  },
+  "chunks": [
+    {"chunk_id": "c1", "text": "Decision: postpone marketing campaign to April due to resource constraints.", "doc_section": "action_items"},
+    {"chunk_id": "c2", "text": "Idea: evaluate vendor W for analytics dashboard integration.", "doc_section": "discussion"}
+  ],
+  "queries": [
+    {
+      "query_text": "When is marketing campaign now scheduled?",
+      "answer_text": "Postponed to April.",
+      "positive_chunk_ids": ["c1"],
+      "hard_negative_chunk_ids": ["hn-06"]
+    }
+  ]
+}
+
+# Hard negative chunks / distractors for evaluation (as separate records)
+{
+  "id": "hn-01",
+  "source_format": "pdf",
+  "chunks": [{"chunk_id": "hn-01", "text": "Employee travel reimbursements require scanned receipts."}]
+}
+{
+  "id": "hn-02",
+  "source_format": "pdf",
+  "chunks": [{"chunk_id": "hn-02", "text": "Holiday calendar is published on the corporate intranet."}]
+}
+{
+  "id": "hn-03",
+  "source_format": "docx",
+  "chunks": [{"chunk_id": "hn-03", "text": "Release 2.0 introduced icon theme toggling but no OAuth fixes."}]
+}
+{
+  "id": "hn-04",
+  "source_format": "markdown",
+  "chunks": [{"chunk_id": "hn-04", "text": "Q4 goal: explore internationalization and partner APIs."}]
+}
+{
+  "id": "hn-05",
+  "source_format": "html",
+  "chunks": [{"chunk_id": "hn-05", "text": "Contact sales at sales@example.com for enterprise licensing."}]
+}
+{
+  "id": "hn-06",
+  "source_format": "txt",
+  "chunks": [{"chunk_id": "hn-06", "text": "Meeting note: finalize next quarter budget in May."}]
+}
